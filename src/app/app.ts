@@ -306,7 +306,14 @@ export class AppComponent {
   }
 
   linkWhatsAppProducto(producto: Producto): string {
-    const msg = `Hola Olivia! Quería consultar / pedir: ${producto.nombre} (${producto.categoria}).`;
+    const detallePorCategoria: Record<string, string> = {
+      Tortas: `la torta ${producto.nombre}`,
+      Shots: `los shots de ${producto.nombre}`,
+      Profiteroles: `los profiteroles de ${producto.nombre}`,
+      Alfajores: `el ${producto.nombre}`
+    };
+    const detalle = detallePorCategoria[producto.categoria] ?? producto.nombre;
+    const msg = `Hola Olivia! Quería consultar por ${detalle}.`;
     return `${this.linkWhatsAppDirecto}?text=${encodeURIComponent(msg)}`;
   }
 
