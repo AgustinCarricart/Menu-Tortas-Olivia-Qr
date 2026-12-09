@@ -93,7 +93,73 @@
     </div>
   </main>
 
-  <section class="info-grid" id="ubicacion">
+  <section class="opiniones-shell" id="opiniones" aria-labelledby="opiniones-titulo">
+    <div class="opiniones-head">
+      <div>
+        <div class="catalog-eyebrow">Opiniones en Google</div>
+        <h2 class="opiniones-title" id="opiniones-titulo">Lo que nos dicen</h2>
+        <p class="opiniones-summary">
+          <strong>4,5</strong> <span class="stars" aria-label="4,5 de 5 estrellas">★★★★★</span> · 49 opiniones en Google
+        </p>
+      </div>
+      <a class="map-link" [href]="linkGoogleMaps" target="_blank" rel="noopener">Ver todas en Google →</a>
+    </div>
+
+    <div class="por-que-box" aria-label="Por qué nos eligen">
+      <div class="por-que-title">Por qué nos eligen</div>
+      <div class="por-que-grid">
+        <div class="por-que-item">
+          <span class="por-que-tag">Buenos ingredientes</span>
+          <p class="por-que-quote">"Los mejores ingredientes y una delicia el sabor"</p>
+          <span class="por-que-author">— Ana P.</span>
+        </div>
+        <div class="por-que-item">
+          <span class="por-que-tag">Dulce de leche</span>
+          <p class="por-que-quote">"El dulce de leche que utilizan es riquísimo"</p>
+          <span class="por-que-author">— Daniel G.</span>
+        </div>
+        <div class="por-que-item">
+          <span class="por-que-tag">Lemon cheese</span>
+          <p class="por-que-quote">"Le encargué el lemon cheese y resultó una espuma"</p>
+          <span class="por-que-author">— Cori S.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resenas-grid">
+      <article class="resena-card">
+        <div class="resena-top">
+          <span class="resena-avatar" aria-hidden="true">B</span>
+          <div>
+            <h3 class="resena-name">Benjamin F.</h3>
+            <div class="resena-meta"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span> · Opinión en Google · hace 7 meses</div>
+          </div>
+        </div>
+        <p class="resena-text">"¡Por escándalo las mejores tortas de Mar del Plata! Una experiencia única que hay que vivir. El chico Agus un divino."</p>
+      </article>
+
+      <article class="resena-card">
+        <div class="resena-top">
+          <span class="resena-avatar" aria-hidden="true">C</span>
+          <div>
+            <h3 class="resena-name">Cori S.</h3>
+            <div class="resena-meta"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span> · Opinión en Google · hace un año</div>
+          </div>
+        </div>
+        <p class="resena-text" [class.clamped]="!coriExpandida">"Estoy súper agradecida por la torta que le enviaron a mi madre en el día de su cumpleaños. Le encargué el lemon cheese y resultó una espuma. Mi madre quedó súper encantada. Como yo no estuve porque no vivo en Mar del Plata, tuvieron la gentileza de acercarle la torta y mi mamá no tiene más que palabras de elogio porque su torta estaba realmente deliciosa. Mil gracias Tortas Olivia. ¡Tortas que son un manjar!"</p>
+        <button type="button" class="btn-leer-mas" [attr.aria-expanded]="coriExpandida" (click)="coriExpandida = !coriExpandida">
+          {{ coriExpandida ? 'Leer menos' : 'Leer más' }}
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <section class="info-grid" id="ubicacion" aria-labelledby="ubicacion-titulo">
+    <div class="ubicacion-section-head">
+      <div class="catalog-eyebrow">Visitá nuestro local</div>
+      <h2 class="opiniones-title" id="ubicacion-titulo">Cuándo y dónde encontrarnos</h2>
+    </div>
+
     <div class="info-card">
       <div class="info-head">
         <span class="info-icon">
@@ -120,14 +186,32 @@
     </div>
 
     <div class="info-card">
-      <div class="info-head">
-        <span class="info-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        </span>
-        <div>
-          <div class="info-label">Horarios de Atención</div>
-          <div class="info-heading">Te esperamos</div>
+      <div class="info-head info-head-split">
+        <div class="info-head-left">
+          <span class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          </span>
+          <div>
+            <div class="info-label">Horarios de Atención</div>
+            <div class="info-heading">Te esperamos</div>
+          </div>
         </div>
+        <span class="status-pill" [class.open]="estadoHorario.abierto" [class.closed]="!estadoHorario.abierto">
+          <span class="status-dot"></span>
+          <span>{{ estadoHorario.texto }}</span>
+        </span>
+      </div>
+
+      <div class="days-strip" role="list" aria-label="Días de atención">
+        <span
+          *ngFor="let d of diasSemana"
+          role="listitem"
+          class="day-pill"
+          [class.closed-day]="d.cerrado"
+          [class.today]="d.dia === diaActual"
+          [attr.aria-label]="d.nombre + (d.cerrado ? ': Cerrado' : ': Abierto')">
+          {{ d.letra }}
+        </span>
       </div>
 
       <div class="hours-list">
@@ -142,6 +226,15 @@
         <div class="hours-row" [class.today]="diaActual === 1">
           <span class="hours-day">Lunes</span>
           <span class="hours-closed">Cerrado</span>
+        </div>
+      </div>
+
+      <div class="direct-contact">
+        <div class="info-label">Contacto directo</div>
+        <div class="direct-links">
+          <a class="contact-chip" href="tel:+5492235847498">0223 15-584-7498</a>
+          <a class="contact-chip" [href]="linkWhatsAppDirecto + '?text=Hola%20Olivia!%20Quer%C3%ADa%20hacer%20una%20consulta.'" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="contact-chip" [href]="linkInstagramDirecto" target="_blank" rel="noopener">@olivia.tortas</a>
         </div>
       </div>
     </div>

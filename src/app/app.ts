@@ -31,6 +31,18 @@ export class AppComponent {
   imagenAmpliada: string | null = null;
   nombreImagenAmpliada: string = '';
 
+  coriExpandida = false;
+
+  readonly diasSemana = [
+    { letra: 'L', nombre: 'Lunes', dia: 1, cerrado: true },
+    { letra: 'M', nombre: 'Martes', dia: 2, cerrado: false },
+    { letra: 'M', nombre: 'Miércoles', dia: 3, cerrado: false },
+    { letra: 'J', nombre: 'Jueves', dia: 4, cerrado: false },
+    { letra: 'V', nombre: 'Viernes', dia: 5, cerrado: false },
+    { letra: 'S', nombre: 'Sábado', dia: 6, cerrado: false },
+    { letra: 'D', nombre: 'Domingo', dia: 0, cerrado: false }
+  ] as const;
+
   readonly estadoHorario = this.calcularEstadoHorario();
   readonly diaActual = this.obtenerDiaActual();
 
@@ -319,7 +331,7 @@ export class AppComponent {
 
   abrirWhatsApp(producto?: Producto): void {
     const url = producto ? this.linkWhatsAppProducto(producto) : this.linkWhatsAppDirecto;
-    window.open(url, '_blank', 'noopener');
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   // Abre el modal con la imagen ampliada
@@ -339,7 +351,7 @@ export class AppComponent {
       weekday: 'short',
       hour: '2-digit',
       minute: '2-digit',
-      hour12: false
+      hourCycle: 'h23'
     }).formatToParts(new Date());
 
     const map: Record<string, string> = {};
