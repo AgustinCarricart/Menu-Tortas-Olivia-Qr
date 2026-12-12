@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export interface Producto {
@@ -16,7 +16,16 @@ export interface Producto {
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('bgPhoto') bgPhotoRef?: ElementRef<HTMLImageElement>;
+
+  private targetProgress = 0;
+  private currentProgress = 0;
+  private rafId: number | null = null;
+  private resizeObserver: ResizeObserver | null = null;
+
+  constructor(private ngZone: NgZone) {}
+
   readonly NUMERO_WHATSAPP = '5492235847498';
   readonly USUARIO_INSTAGRAM = 'olivia.tortas';
 
@@ -384,4 +393,60 @@ export class AppComponent {
     }
     return { abierto: false, texto: 'Cerrado · Abre mar 10:00' };
   }
+
+  ngAfterViewInit(): void {
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.onWindowScroll, { passive: true });
+      window.addEventListener('resize', this.onWindowScroll, { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        this.resizeObserver = new ResizeObserver(this.onWindowScroll);
+        this.resizeObserver.observe(document.body);
+      }
+      this.actualizarFondoScroll();
+    });
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('scroll', this.onWindowScroll);
+    window.removeEventListener('resize', this.onWindowScroll);
+    this.resizeObserver?.disconnect();
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+
+  actualizarFondoScroll(): void {
+    this.onWindowScroll();
+  }
+
+  private onWindowScroll = (): void => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    this.targetProgress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    if (this.rafId === null) {
+      this.rafId = requestAnimationFrame(this.tickFondoScroll);
+    }
+  };
+
+  private tickFondoScroll = (): void => {
+    this.currentProgress += (this.targetProgress - this.currentProgress) * 0.18;
+    const img = this.bgPhotoRef?.nativeElement;
+    if (img) {
+      const maxMove = Math.max(0, img.offsetHeight - window.innerHeight);
+      const offsetY = -(this.currentProgress * maxMove);
+      img.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
+    }
+
+    if (Math.abs(this.targetProgress - this.currentProgress) > 0.0005) {
+      this.rafId = requestAnimationFrame(this.tickFondoScroll);
+    } else {
+      this.currentProgress = this.targetProgress;
+      if (img) {
+        const maxMove = Math.max(0, img.offsetHeight - window.innerHeight);
+        const offsetY = -(this.currentProgress * maxMove);
+        img.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
+      }
+      this.rafId = null;
+    }
+  };
 }

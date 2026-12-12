@@ -34,15 +34,19 @@
   overflow: hidden;
   background-color: #F7EFE7;
 }
-.bg-photo {
+.bg-photo-img {
   position: absolute;
-  inset: -16px;
-  background-image: url('/fondo-pasteleria.jpg');
-  background-size: cover;
-  background-position: center center;
-  filter: blur(2.5px) saturate(1.06) brightness(0.97);
-  transform: scale(1.03);
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  object-fit: cover;
+  filter: blur(0.5px) saturate(1.06) brightness(0.97);
   opacity: 0.9;
+  transform-origin: center top;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .bg-veil {
   position: absolute;
