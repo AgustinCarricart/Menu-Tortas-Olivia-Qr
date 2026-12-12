@@ -42,8 +42,7 @@
   min-height: 100%;
   height: auto;
   object-fit: cover;
-  filter: blur(0.5px) saturate(1.06) brightness(0.97);
-  opacity: 0.9;
+  opacity: 1;
   transform-origin: center top;
   will-change: transform;
   backface-visibility: hidden;
@@ -52,9 +51,9 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-    rgba(253, 246, 240, 0.34) 0%,
-    rgba(250, 239, 231, 0.28) 50%,
-    rgba(244, 228, 218, 0.42) 100%);
+    rgba(253, 246, 240, 0.08) 0%,
+    rgba(250, 239, 231, 0.04) 50%,
+    rgba(244, 228, 218, 0.10) 100%);
 }
 
 .top-ribbon {

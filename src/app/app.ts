@@ -19,8 +19,8 @@ export interface Producto {
 export class AppComponent implements AfterViewInit, OnDestroy {
   @ViewChild('bgPhoto') bgPhotoRef?: ElementRef<HTMLImageElement>;
 
-  private targetProgress = 0;
-  private currentProgress = 0;
+  private targetProgress = 0.12;
+  private currentProgress = 0.12;
   private rafId: number | null = null;
   private resizeObserver: ResizeObserver | null = null;
 
@@ -422,7 +422,8 @@ export class AppComponent implements AfterViewInit, OnDestroy {
 
   private onWindowScroll = (): void => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    this.targetProgress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    const raw = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    this.targetProgress = 0.12 + raw * 0.88;
     if (this.rafId === null) {
       this.rafId = requestAnimationFrame(this.tickFondoScroll);
     }
